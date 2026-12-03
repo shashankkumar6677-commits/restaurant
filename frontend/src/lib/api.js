@@ -26,7 +26,7 @@ export async function apiRequest(path, { method = 'GET', body, token } = {}) {
     });
   } catch {
     const err = new Error(
-      'Unable to reach the Malabar Counter API. If running on Render, the free tier may be waking up—please retry in a few seconds.'
+      'Unable to reach the Malabar Counter API. Please check your connection and retry in a few seconds.'
     );
     err.isNetworkError = true;
     throw err;
