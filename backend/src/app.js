@@ -28,6 +28,14 @@ export function createApp() {
 
   app.use(express.json({ limit: '1mb' }));
 
+  app.get('/', (_req, res) => {
+    res.json({
+      service: 'malabar-counter-api',
+      status: 'running',
+      health: '/api/health',
+    });
+  });
+
   app.get('/api/health', (_req, res) => {
     const stateMap = ['disconnected', 'connected', 'connecting', 'disconnecting'];
     res.json({
