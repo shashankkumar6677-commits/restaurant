@@ -1,0 +1,14 @@
+{
+  "name": "malabar-counter-mern",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CSE 3395 Restaurant MERN Application — Malabar Counter",
+  "scripts": {
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "seed": "npm --prefix backend run seed",
+    "test:backend": "npm --prefix backend test",
+    "build:frontend": "npm --prefix frontend run build"
+  }
+}
+

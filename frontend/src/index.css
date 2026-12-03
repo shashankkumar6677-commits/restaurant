@@ -1,0 +1,96 @@
+@import "tailwindcss";
+@import "@fontsource/archivo/600.css";
+@import "@fontsource/archivo/700.css";
+@import "@fontsource/archivo/800.css";
+@import "@fontsource/public-sans/400.css";
+@import "@fontsource/public-sans/500.css";
+@import "@fontsource/public-sans/600.css";
+@import "@fontsource/public-sans/700.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/jetbrains-mono/700.css";
+
+:root {
+  --noir-primary: #D1D0D0;
+  --noir-secondary: #988686;
+  --noir-focal: #000000;
+  --noir-texture: #5C4E4E;
+  --radius-sharp: 4px;
+}
+
+@layer base {
+  html {
+    background-color: var(--noir-primary);
+    color: var(--noir-focal);
+    font-family: "Public Sans", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--noir-primary);
+    color: var(--noir-focal);
+    caret-color: var(--noir-focal);
+    accent-color: var(--noir-focal);
+  }
+
+  ::selection {
+    background-color: var(--noir-focal);
+    color: var(--noir-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--noir-focal);
+    outline-offset: 2px;
+  }
+
+  a {
+    text-underline-offset: 3px;
+  }
+}
+
+.font-display {
+  font-family: "Archivo", system-ui, sans-serif;
+}
+
+.font-mono-tabular {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile mineral grain texture for #5C4E4E structural surfaces */
+.noir-texture {
+  background-color: var(--noir-texture);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E");
+}
+
+/* Custom scrollbar strictly in Gothic Noir palette */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--noir-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--noir-texture);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--noir-focal);
+}
+
+/* Perforated ticket edge cutting #D1D0D0 notches out of the #5C4E4E header seam */
+.ticket-perforated-top {
+  background-image: radial-gradient(circle at 8px 10px, var(--noir-primary) 5.5px, transparent 6px);
+  background-size: 16px 10px;
+  background-repeat: repeat-x;
+}
