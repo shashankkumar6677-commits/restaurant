@@ -7,6 +7,7 @@ Full-stack Restaurant MERN application built for **CSE 3395 (Web Application Pro
 ```text
 restaurant/
 ├── .gitignore
+├── ARCHITECTURE.md                     # Detailed tech stack & structural architecture guide
 ├── DESIGN.md
 ├── PRODUCT.md
 ├── README.md
