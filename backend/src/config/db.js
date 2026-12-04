@@ -1,11 +1,15 @@
 import mongoose from 'mongoose';
 
-let connectionPromise = null;
+const globalCache = globalThis.__malabarMongoose || {
+  conn: null,
+  promise: null,
+};
+globalThis.__malabarMongoose = globalCache;
 
 /**
  * Connect Mongoose to MongoDB, explicitly targeting the `food` database
  * required by the CSE 3395 specification unless overridden by MONGODB_DB.
- * Reuses an active connection/promise across serverless invocations.
+ * Safely reconnects if a frozen serverless container's socket dropped.
  */
 export async function connectDB(uri = process.env.MONGODB_URI) {
   if (!uri) {
@@ -16,19 +20,29 @@ export async function connectDB(uri = process.env.MONGODB_URI) {
     return mongoose.connection;
   }
 
-  if (!connectionPromise) {
+  // If the socket dropped (readyState 0/3) after an earlier connect, clear the stale promise
+  if (mongoose.connection.readyState !== 2) {
+    globalCache.promise = null;
+  }
+
+  if (!globalCache.promise) {
     const dbName = process.env.MONGODB_DB || 'food';
-    connectionPromise = mongoose
+    globalCache.promise = mongoose
       .connect(uri, {
         dbName,
-        serverSelectionTimeoutMS: 8000,
+        maxPoolSize: 5,
+        serverSelectionTimeoutMS: 4500,
+        socketTimeoutMS: 20000,
       })
-      .then(() => mongoose.connection)
+      .then((m) => {
+        globalCache.conn = m.connection;
+        return m.connection;
+      })
       .catch((err) => {
-        connectionPromise = null;
+        globalCache.promise = null;
         throw err;
       });
   }
 
-  return connectionPromise;
+  return globalCache.promise;
 }
